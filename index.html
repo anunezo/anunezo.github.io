@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Temperatura</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        
+        h1 {
+            text-align: center;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .gas {
+            background-color: #ffcccc;
+        }
+        
+        .liquid {
+            background-color: #cce5ff;
+        }
+        
+        .solid {
+            background-color: #e6e6e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Conversor de Temperatura</h1>
+        
+        <div class="input-group">
+            <label for="celsius">Temperatura en Celsius (°C):</label>
+            <input type="number" id="celsius" placeholder="Ingrese la temperatura">
+        </div>
+        
+        <button id="convert-btn">Convertir</button>
+        
+        <div class="result" id="result">
+            <!-- Aquí se mostrarán los resultados -->
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('convert-btn').addEventListener('click', function() {
+            const celsiusInput = document.getElementById('celsius');
+            const celsius = parseFloat(celsiusInput.value);
+            const resultDiv = document.getElementById('result');
+            
+            if (isNaN(celsius)) {
+                resultDiv.innerHTML = '<p style="color:red">Por favor, ingrese una temperatura válida.</p>';
+                return;
+            }
+            
+            // Convertir a Fahrenheit
+            const fahrenheit = (celsius * 9/5) + 32;
+            
+            // Determinar el estado del agua
+            let state = '';
+            let stateClass = '';
+            
+            if (celsius >= 100) {
+                state = 'GAS';
+                stateClass = 'gas';
+            } else if (celsius > 0) {
+                state = 'LÍQUIDO';
+                stateClass = 'liquid';
+            } else {
+                state = 'SÓLIDO';
+                stateClass = 'solid';
+            }
+            
+            // Mostrar resultados
+            resultDiv.className = 'result ' + stateClass;
+            resultDiv.innerHTML = `
+                <p>Temperatura en Fahrenheit: <strong>${fahrenheit.toFixed(2)} °F</strong></p>
+                <p>Estado del agua: <strong>${state}</strong></p>
+            `;
+        });
+        
+        // Permitir convertir con la tecla Enter
+        document.getElementById('celsius').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('convert-btn').click();
+            }
+        });
+    </script>
+</body>
+</html>
